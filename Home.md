@@ -24,6 +24,8 @@ setenv PERL5LIB "$EPNOPTDIR":"$PERL5LIB"
 setenv PATH "$VECPLUSDIR":"$PATH"
 ```
 
+You will also need the vecscreen and srcchk executables. You can create a symlink to these executables to PATH-TO-VECPLUS-CLONE, or copy the executables into the PATH-TO-VECPLUS-CLONE directory. 
+
 You're set up on the stable master branches for both packages. To do any development, you need to work on the `develop` branch(es), generally by creating and merging feature branches.
 
 To switch to develop branches:
