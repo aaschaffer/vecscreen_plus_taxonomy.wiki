@@ -1,26 +1,23 @@
 # **initial checkout**
 
-vecscreen_plus_taxonomy depends on epn-options, also at github. To clone a vecscreen_plus_taxonomy repository for the first time, and get it set up:
+To clone a vecscreen_plus_taxonomy repository for the first time, and get it set up:
 
 ```bash
    $ git clone https://github.com/aaschaffer/vecscreen_plus_taxonomy.git
-   $ git clone https://github.com/nawrockie/epn-options.git
 ```
 
 and to set up your environment:
 
-Add the following lines to your .bashrc file, replacing PATH-TO-VECPLUS-CLONE and PATH-TO-EPN-OPTIONS-CLONE to the directories created by the git clone commands above:
+Add the following lines to your .bashrc file, replacing PATH-TO-VECPLUS-CLONE to the directories created by the git clone commands above:
 ```bash
 export VECPLUSDIR="PATH-TO-VECPLUS-CLONE"
-export EPNOPTDIR="PATH-TO-EPN-OPTIONS-CLONE"
-export PERL5LIB="$EPNOPTDIR:$PERL5LIB"
+export PERL5LIB="$VECPLUSDIR:$PERL5LIB"
 export PATH="$VECPLUSDIR:$PATH"
 ```
 Or the following lines to your .cshrc file
 ```bash
 setenv VECPLUSDIR "PATH-TO-VECPLUS-CLONE"
-setenv EPNOPTDIR "PATH-TO-EPN-OPTIONS-CLONE"
-setenv PERL5LIB "$EPNOPTDIR":"$PERL5LIB"
+setenv PERL5LIB "$VECPLUSDIR":"$PERL5LIB"
 setenv PATH "$VECPLUSDIR":"$PATH"
 ```
 
@@ -31,8 +28,6 @@ You're set up on the stable master branches for both packages. To do any develop
 To switch to develop branches:
 ```bash
    $ cd vecscreen_plus_taxonomy
-   $ git checkout develop
-   $ cd ../epn-options
    $ git checkout develop
 ```   
 
@@ -102,32 +97,20 @@ ________________________________________________________________
 ## **Making a release**
 
 To make a release, you're going to make a *release branch* of the
-code, and of the epn-options repo if you made changes there as well.
-You assign appropriate version numbers to each, test and
+code. You assign appropriate version numbers to each, test and
 stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
 
-For example, here's the git flow for a vecscreen_plus_taxonomy release, depending on
-epn-options. Suppose vecscreen_plus_taxonomy is currently at 0.03, and epn-options is currently at
-0.02. Suppose we decide this release will be vecscreen_plus_taxonomy 0.1, and it does not
-depend on any new features in epn-options, so we can use the last stable epn-options release as it is (this will be the head of the master epn-options git repo, which is what you should be using unless you made changes in epn-options). To proceed we first go over to epn-options and just make a tag: 
-
-```bash
-   $ cd epn-options
-   $ git checkout master
-   $ git tag -a -m "Tags epn-options 0.02 for vecscreen_plus_taxonomy-0.1 release" vecscreen_plus_taxonomy-0.1
-   $ git push origin vecscreen_plus_taxonomy-0.1
-```
-
-then go over and make a new release from vecscreen_plus_taxonomy's `develop` branch:
+For example, here's the git flow for a vecscreen_plus_taxonomy release. 
+Suppose vecscreen_plus_taxonomy is currently at 0.03 and we decide this release will be vecscreen_plus_taxonomy 0.1. To proceed we make a new release from vecscreen_plus_taxonomy's `develop` branch:
 
 ```bash 
    $ cd vecscreen_plus_taxonomy
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
-     # change version numbers to 0.1 in README
-     # Go through entire README and make sure that test-scripts.pl works and 
+     # change version numbers to 0.1 in README and in all scripts.
+     # Go through entire README and make sure that test_vecscreen_plus_taxonomy_scripts.pl works and 
      # any sample runs work.
    $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize vecscreen_plus_taxonomy release.
@@ -146,41 +129,6 @@ When you're finished merge the vecscreen_plus_taxonomy release branch as follows
    $ git branch -d release-0.1
    $ git push origin --delete release-0.1
 ```
-
-Alternatively, what if our new release depends on some new features in epn-options. In this case, we need to make a new epn-options 0.03 release:
-
-```bash
-   $ cd epn-options
-   $ git checkout develop # only necessary if you're not already on develop
-   $ git checkout -b release-0.03 develop
-     # change version number to 0.03 at one place at top of each README and 
-     # epn-options.pm. Update date in README.
-   $ git commit -a -m "Version number bumped to 0.03"
-     # do and commit any other work needed to test/stabilize epn-options release
-```
-then go over and make the vecscreen_plus_taxonomy release as explained above in the example that bundled stable epn-options 0.02.
-
-When the release is ready we need to merge the epn-options release branch:
- 
-```bash 
-   $ cd epn-options
-   $ git checkout master
-   $ git merge --no-ff -m "Merges release-0.03 branch into master" release-0.03
-   $ git tag -a -m "Tags epn-options 0.03 release"
-   $ git push origin 0.03
-   $ git tag -a -m "Tags epn-options 0.03 for vecscreen_plus_taxonomy-0.1 release" vecscreen_plus_taxonomy-0.1  # This records that vecscreen_plus_taxonomy-0.1 depends on epn-options 0.03
-   $ git push origin vecscreen_plus_taxonomy-0.1
-       # Now merge release branch back to develop...
-   $ git checkout develop
-   $ git merge --no-ff -m "Merges release-0.03 branch into develop" release-0.03
-   $ git push
-   $ git branch -d release-0.03
-   $ git push origin --delete release-0.03
-```
-
-and finally, we do the same pattern on vecscreen_plus_taxonomy itself (see above 'When you're finished merge the vecscreen_plus_taxonomy release branch as follows')
-
-Dependencies always have a tag for their own release (epn-options 0.02), and may have additional tags for packages that depend on them (vecscreen_plus_taxonomy 0.1 bundles epn-options 0.02? Then there's a vecscreen_plus_taxonomy-0.1 tag pointing to that epn-options commit object).
 ________________________________________________________________
 ## **Fixing bugs: "hotfix" branches**
 
@@ -196,7 +144,7 @@ release branch.
    $ cd vecscreen_plus_taxonomy
    $ git checkout -b hotfix-0.04 master                 
      # change version numbers to 0.04 in README
-     # Go through entire README and make sure that test-scripts.pl works and 
+     # Go through entire README and update version in all scripts and make sure that test_vecscreen_plus_taxonomy_scripts.pl works and 
      # any sample runs work.
    $ git commit -a -m "Version number bumped to 0.04"
 ```
@@ -216,15 +164,6 @@ finishing procedure is just like a release:
     $ git branch -d hotfix-0.04
 ```
 
-And make a tag in epn-options:
-
-```bash
-   $ cd epn-options
-   $ git checkout master
-   $ git tag -a -m "Tags epn-options-0.02 for vecscreen_plus_taxonomy-0.04 release" vecscreen_plus_taxonomy-0.04
-   $ git push origin vecscreen_plus_taxonomy-0.04
-```
-
 ________________________________________________________________
 ________________________________________________________________
 ## **Summary of main principles**
@@ -236,9 +175,7 @@ have limited lifetimes.
 release, and vice versa.
 
 `develop` is for ongoing development destined to be in the next
-release. `develop` should be in a _close-to-release_ state. Another
-package (e.g. vecscreen_plus_taxonomy) may need to create a release of a downstream
-dependency (e.g. epn-options) at short notice. Therefore, commit objects on
+release. `develop` should be in a _close-to-release_ state. Therefore, commit objects on
 `develop` are either small features in a single commit, or a merge of
 a finished feature branch.
 
