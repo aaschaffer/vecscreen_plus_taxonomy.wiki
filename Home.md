@@ -109,9 +109,10 @@ Suppose vecscreen_plus_taxonomy is currently at 0.03 and we decide this release 
    $ cd vecscreen_plus_taxonomy
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
-     # change version numbers to 0.1 in README and in all scripts.
+     # change version numbers to 0.1 in README *AND* in all scripts.
      # Go through entire README and make sure that test_vecscreen_plus_taxonomy_scripts.pl works and 
      # any sample runs work.
+     # MAKE SURE YOU GIT ADD ALL THE FILES YOU'VE CHANGED
    $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize vecscreen_plus_taxonomy release.
 ```
