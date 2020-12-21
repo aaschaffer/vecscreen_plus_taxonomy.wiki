@@ -122,8 +122,9 @@ When you're finished merge the vecscreen_plus_taxonomy release branch as follows
 ```bash 
    $ git checkout master
    $ git merge --no-ff -m "Merges release-0.1 branch into master" release-0.1
+   $ git push
    $ git tag -a -m "Tags 0.1 release" vecscreen_plus_taxonomy-0.1
-   $ git push origin 0.1
+   $ git push origin vecscreen_plus_taxonomy-0.1
       # Now merge release branch back to develop...
    $ git checkout develop
    $ git merge --no-ff -m "Merges release-0.1 branch into develop" release-0.1
