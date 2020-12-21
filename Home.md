@@ -112,6 +112,7 @@ Suppose vecscreen_plus_taxonomy is currently at 0.03 and we decide this release 
      # change version numbers to 0.1 in README *AND* in all scripts.
      # Go through entire README and make sure that test_vecscreen_plus_taxonomy_scripts.pl works and 
      # any sample runs work.
+     # Add entry to RELEASE-NOTES.txt for the release you are about to make.
      # MAKE SURE YOU GIT ADD ALL THE FILES YOU'VE CHANGED
    $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize vecscreen_plus_taxonomy release.
